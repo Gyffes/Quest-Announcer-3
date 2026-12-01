@@ -1,4 +1,4 @@
-# Debug-Anleitung / Debug Guide — 9.3.0.12-Rc2
+# Debug-Anleitung / Debug Guide — 9.3.0.12
 
 ## Deutsch
 
@@ -16,7 +16,7 @@ Normal spielen und das Problem reproduzieren. Danach `/qa diag cancel`, `/qa dia
 
 ### 2. Empfang mit einem Partner prüfen
 
-Beide Spieler installieren **9.3.0.12-Rc2** (Diagnosebuild **20261115-1**) und aktivieren `/qa diag on` sowie `/qa diag mode normal`. Beide tragen den jeweils anderen mit `/qa diag partner Name-Realm` ein. Der Empfänger aktiviert anschließend `/qa diag receive on`; ein Partnerwechsel deaktiviert den Empfang wieder.
+Beide Spieler installieren **9.3.0.12** (Diagnosebuild **20261115-1**, unverändert aus RC2) und aktivieren `/qa diag on` sowie `/qa diag mode normal`. Beide tragen den jeweils anderen mit `/qa diag partner Name-Realm` ein. Der Empfänger aktiviert anschließend `/qa diag receive on`; ein Partnerwechsel deaktiviert den Empfang wieder.
 
 Der Sender startet zunächst nur einen gezielten Flüstertest:
 
@@ -57,7 +57,7 @@ Ausdrückliche Diagnose-Kanaltests bleiben Einzeltests der gewählten Kanäle. D
 
 `previous protected send` bedeutet: Ein eigener tatsächlicher Schutzfehler hat diesen Kanal bis `/reload` vorsorglich gesperrt. Normale Vorab-Ablehnungen setzen diese Sperre nicht. Sie wird nicht im Profil gespeichert; andere Kanäle werden unabhängig geprüft.
 
-### 6. Kanal-/Clientkorrektur in RC2
+### 6. Kanal-/Clientkorrektur aus RC2 im regulären Release
 
 RC1 konnte beim normalen Gruppenquesten auf Forever mit `Chat DEFERRED ... unverified client combat fallback` auch PARTY zurückhalten. RC2 behandelt alle unterstützten Familien nach Kanal und vorhandenen APIs. PARTY/RAID/INSTANCE_CHAT sowie GUILD/OFFICER/WHISPER/Fokus werden auf bekannten Clients nicht allein wegen gewöhnlichen Kampfes verzögert. Vorhandene globale Sperren, Ziele und Mitgliedschaft bleiben maßgeblich; Retail-GUILD hat weiterhin seine gesonderte, auf echten Schutzfehlern beruhende Sperre.
 
@@ -83,7 +83,7 @@ Play normally and reproduce the problem. Afterwards use `/qa diag cancel`, `/qa 
 
 ### 2. Check receipt with a partner
 
-Both players install **9.3.0.12-Rc2** (diagnostic build **20261115-1**) and enable `/qa diag on` and `/qa diag mode normal`. Each sets the other using `/qa diag partner Name-Realm`. The recipient then enables `/qa diag receive on`; changing partners disables receiving again.
+Both players install **9.3.0.12** (diagnostic build **20261115-1**, unchanged from RC2) and enable `/qa diag on` and `/qa diag mode normal`. Each sets the other using `/qa diag partner Name-Realm`. The recipient then enables `/qa diag receive on`; changing partners disables receiving again.
 
 The sender initially runs only a targeted whisper test:
 
@@ -124,7 +124,7 @@ Explicit diagnostic channel tests still test each chosen channel. Automatic prio
 
 `previous protected send` means an actual own protection failure has conservatively disabled this channel until `/reload`. Ordinary preflight rejections do not latch it. The latch is not saved in the profile; other channels are checked independently.
 
-### 6. RC2 channel/client correction
+### 6. RC2 channel/client correction retained in the regular release
 
 RC1 could defer PARTY during ordinary Forever group questing with `Chat DEFERRED ... unverified client combat fallback`. RC2 handles all supported families by destination and available APIs. PARTY/RAID/INSTANCE_CHAT and GUILD/OFFICER/WHISPER/focus on known clients are no longer deferred solely due to ordinary combat. Available global restrictions, targets and membership still apply; Retail GUILD retains its separate block based on actual protection failures.
 
